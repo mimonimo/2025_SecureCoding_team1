@@ -1,0 +1,40 @@
+<!-- path_safe.html -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>경로공격 안전 페이지</title>
+    <style>
+        body { font-family:sans-serif; background:#f8f8ff; padding:32px; }
+        .box {
+            border-radius:10px;
+            padding:16px 20px;
+            border:2px solid #eaf4e5;
+            background:#ffffff;
+            max-width:600px;
+        }
+        .title-safe { color:#157d39; }
+        pre {
+            border:2px solid #d6d9f5;
+            border-radius:6px;
+            padding:10px;
+            white-space:pre-wrap;
+            background:#f5f7ff;
+        }
+        a.back {
+            display:inline-block;
+            margin-top:14px;
+            text-decoration:none;
+            color:#157d39;
+            font-weight:600;
+        }
+    </style>
+</head>
+<body>
+    <h2 class="title-safe">✅ 경로공격 안전코드</h2>
+    <div class="box">
+        <p>요청한 파일: <b>{{ filename }}</b></p>
+        <pre>{{ content }}</pre>
+    </div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>취약코드검색 결과</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        h2 { font-size: 2em; font-weight: bold;}
+        .sql { background: #f5f5f8; padding: 9px; font-family: consolas, monospace;}
+        .result { font-size: 18px; margin-bottom: 10px;}
+        ul { list-style: disc; margin-left: 28px; }
+        .nav { margin-top: 30px;}
+        a { color: #8247bb; font-size: 17px; text-decoration: none;}
+        a:hover { text-decoration: underline;}
+    </style>
+</head>
+<body>
+    <h2>취약코드검색 결과</h2>
+    <div class="sql">
+        <b>SQL:</b> {{ sql }}
+    </div>
+    <div class="result">
+        <b>데이터 결과:</b><br>
+        {% if results %}
+            <ul>
+                {% for user in results %}
+                    <li>({{ user.0 }}, '{{ user.1 }}', '{{ user.2 }}')</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            데이터 없음
+        {% endif %}
+    </div>
+    <div class="nav">
+        <a href="{% url 'login' %}">다시 입력</a> | <a href="{% url 'user_list' %}">목록</a>
+    </div>
+</body>
+</html>

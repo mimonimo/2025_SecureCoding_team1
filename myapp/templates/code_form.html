@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>코드삽입 공격실습</title>
+    <style>
+        body { font-family:sans-serif; background:#f8f8ff; padding:32px; }
+        form {
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            width: 300px;
+            padding: 10px 14px;
+            font-size: 1.1em;
+            border: 2.8px solid #a3d18e;
+            border-radius: 8px;
+            transition: border-color 0.3s ease;
+            color: #336633;
+            display: block;
+            margin-bottom: 15px;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #6aa84f;
+            box-shadow: 0 0 6px #a3d18e;
+        }
+        .button-group {
+        display: flex;
+        gap: 15px;
+        width: 300px; /* 입력폼과 동일 너비 */
+        }
+        button {
+            width: 50%; /* 버튼 2개가 입력폼 너비를 넘지 않도록 */
+            font-weight: 600;
+            font-size: 1.15em;
+            padding: 11px 0;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button.safe {
+            background-color: #eaf4e5;
+            color: #4a7c3f;
+            border: 1.5px solid #b1d99b;
+        }
+        button.safe:hover {
+            background-color: #b1d99b;
+            color: white;
+        }
+        button.unsafe {
+            background-color: #fad4d4;
+            color: #cc0000;
+            border: 1.5px solid #f7a2a2;
+        }
+        button.unsafe:hover {
+            background-color: #f7a2a2;
+            color: white;
+        }
+        .guide {
+            background-color: #eaf4e5;
+            border: 1.5px solid #b1d99b;
+            color: #4a7c3f;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-weight: 600;
+            max-width: 350px;
+            margin-top: 18px;
+        }
+        div b {
+            color: #3a6334;
+        }
+    </style>
+</head>
+<body>
+    <h1><b>코드삽입 실습</b></h1>
+    <p>코드삽입 취약점을 테스트해 보세요.</p>
+    <p>취약코드 수행 가능 명령어 : __import__('subprocess').getoutput('whoami;ls; pwd')</p>
+    <p>안전코드 수행 가능 함수 : add, sub, mul, div</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="code" placeholder="값을 입력하세요" value="{{ code }}" autocomplete="off" autofocus>
+        <div class="button-group">
+            <button type="submit" formaction="{% url 'unsafe_code' %}" class="unsafe">❌ 취약코드 실행</button>
+            <button type="submit" formaction="{% url 'safe_code' %}" class="safe">✅ 안전코드 실행</button>
+        </div>
+    </form>
+    {% if result %}
+        <div><b>실행 결과:</b> {{ result }}</div>
+        <p></p>
+    {% endif %}
+</body>
+</html>

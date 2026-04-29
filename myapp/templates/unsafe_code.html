@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>코드삽입 취약 실습</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #800000;
+            padding: 30px;
+        }
+        h2 {
+            color: #cc0000;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            width: 300px;
+            padding: 10px 14px;
+            font-size: 1.1em;
+            border: 2.8px solid #ff6f61;
+            border-radius: 8px;
+            transition: border-color 0.3s ease;
+            color: #660000;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #cc0000;
+            box-shadow: 0 0 6px #ff6f61;
+        }
+        input[type="submit"] {
+            background-color: #ff6f61;
+            border: none;
+            color: white;
+            font-weight: 600;
+            font-size: 1.15em;
+            padding: 11px 26px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-left: 12px;
+        }
+        input[type="submit"]:hover {
+            background-color: #cc0000;
+        }
+        .alert {
+            background-color: #fbeaea;
+            border: 1.2px solid #f7a2a2;
+            color: #cc0000;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-weight: 600;
+            max-width: 350px;
+        }
+        div b {
+            color: #991111;
+        }
+    </style>
+</head>
+<body>
+    <h2>코드삽입 취약코드</h2>
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="code" placeholder="코드를 입력하세요" value="{{ code }}" autocomplete="off" autofocus>
+        <input type="submit" value="실행">
+    </form>
+    {% if result %}
+        <div><b>실행 결과:</b> {{ result }}</div>
+        <p></p>
+    {% endif %}
+    <div class="alert">[경고] 사용자가 직접 코드를 실행할 수 있어 매우 위험합니다!</div>
+</body>
+</html>

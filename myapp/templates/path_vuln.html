@@ -1,0 +1,40 @@
+<!-- path_vuln.html -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>경로공격 취약 페이지</title>
+    <style>
+        body { font-family:sans-serif; background:#f8f8ff; padding:32px; }
+        .box {
+            border-radius:10px;
+            padding:16px 20px;
+            border:2px solid #fad4d4;
+            background:#ffffff;
+            max-width:600px;
+        }
+        .title-unsafe { color:#ad2323; }
+        pre {
+            border:2px solid #d6d9f5;
+            border-radius:6px;
+            padding:10px;
+            white-space:pre-wrap;
+            background:#fff5f5;
+        }
+        a.back {
+            display:inline-block;
+            margin-top:14px;
+            text-decoration:none;
+            color:#ad2323;
+            font-weight:600;
+        }
+    </style>
+</head>
+<body>
+    <h2 class="title-unsafe">❌ 경로공격 취약코드</h2>
+    <div class="box">
+        <p>요청한 파일: <b>{{ filename }}</b></p>
+        <pre>{{ content }}</pre>
+    </div>
+</body>
+</html>

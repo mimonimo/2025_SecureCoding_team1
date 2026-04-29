@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SQL삽입 실습</title>
+    <style>
+        body { font-family:sans-serif; background:#f8f8ff; padding:32px; }
+        label {
+            display: inline-block;
+            width: 70px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="password"] {
+            width: 300px;
+            padding: 6px;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            border: 2.8px solid #a3d18e;
+            color: #336633;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        button {
+            padding: 8px 16px;
+            font-size: 16px;
+            margin-right: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .danger-btn {
+            background-color: #f0d6d6;
+            color: #9c1212;
+        }
+        .safe-btn {
+            background-color: #d6f0d6;
+            color: #127914;
+        }
+        .db-link {
+            display:inline-block;
+            margin-top:18px;
+            padding:8px 18px;
+            border-radius:8px;
+            background:#e3f2fd;
+            color:#1976d2;
+            font-size:15px;
+            font-weight:600;
+            text-decoration:none;
+            border:1px solid #90caf9;
+        }
+        .db-link:hover {
+            background:#bbdefb;
+        }
+    </style>
+</head>
+<body>
+    <h1><b>SQL Injection 실습</b></h1>
+    <p>시스템의 보안약점 여부를 테스트해 보세요.</p>
+    <p>SQL인젝션 코드 = 1'or'1'='1</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <label for="id_username">아이디:</label>
+        <input type="text" name="username" id="id_username" required>
+        <br>
+        <label for="id_password">비밀번호: </label>
+        <input type="password" name="password" id="id_password" required>
+        <br>
+        <button type="submit" formaction="{% url 'vuln_login' %}" class="danger-btn">❌ 취약코드검색</button>
+        <button type="submit" formaction="{% url 'secure_login' %}" class="safe-btn">✅ 안전코드검색</button>
+    </form>
+
+    <p>
+        <a href="{% url 'user_list' %}" class="db-link">📂 인증 DB 데이터 보기</a>
+    </p>
+
+    {% if msg %}
+        <p><strong>{{ msg }}</strong></p>
+    {% endif %}
+</body>
+</html>

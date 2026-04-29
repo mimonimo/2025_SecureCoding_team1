@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <title>XSS 취약코드 예시</title>
+</head>
+<body>
+    <h2>XSS 취약 코드 예시</h2>
+    <div>
+        {% autoescape off %}
+        <div class="content">
+            {{ content }}
+        </div>
+        {% endautoescape %}
+    </div>
+    <div style="margin-top:16px; font-size:0.97em; color:#ad2323;">
+        이스케이프를 해제하여 입력한 &lt;script&gt; 코드가 실제 브라우저에서 실행될 수 있습니다.
+    </div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>저장된 파일 목록</title>
+    <style>
+        body { font-family:sans-serif; background:#f8f8ff; padding:32px; }
+        table { border-collapse:collapse; width:420px; background:#fff; }
+        th, td { border:1px solid #d6d9f5; padding:8px 10px; text-align:left; }
+        th { background:#e3e7ff; }
+        a { text-decoration:none; color:#1976d2; }
+    </style>
+</head>
+<body>
+    <h2>📂 sample 폴더 파일 목록</h2>
+    <table>
+        <tr>
+            <th>파일명</th>
+            <th>크기(바이트)</th>
+        </tr>
+        {% for f in files %}
+        <tr>
+            <td>{{ f.name }}</td>
+            <td>{{ f.size }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="2">파일이 없습니다.</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <title>XSS 안전코드 예시</title>
+</head>
+<body>
+    <h2>XSS 안전 코드 예시</h2>
+    <div>
+        {% autoescape on %}
+        <div class="content">
+            {{ content }}
+        </div>
+        {% endautoescape %}
+    </div>
+    <div style="margin-top:16px; font-size:0.97em; color:#2a6f3b;">
+        이스케이프를 적용하여 &lt;script&gt; 태그 같은 입력도 HTML 그대로 출력되어 실제 실행되지 않음.
+    </div>
+</body>
+</html>

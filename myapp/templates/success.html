@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>안전코드검색 결과</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px;}
+        h2 { font-weight: bold; }
+        .sql { font-family: consolas, monospace; background: #f7f7fa; padding: 10px; border-radius: 4px; }
+        .param { margin: 5px 0 10px 0; font-size: 15px; color: #3963c7; }
+        .result { margin-top: 8px; font-size: 16px; color: #333;}
+        .nav { margin-top: 30px;}
+        a { color: #7349be; margin-right: 12px; text-decoration: none;}
+        a:hover { text-decoration: underline;}
+    </style>
+</head>
+<body>
+    <h2>안전코드검색 결과</h2>
+    <div class="sql">
+        <b>SQL:</b> SELECT * FROM myapp_User WHERE username = %s AND password = %s
+    </div>
+    <div class="param">
+        <b>Params:</b> [ '{{ params.0 }}', '{{ params.1 }}' ]<br>
+    </div>
+    <div class="result">
+        <b>데이터 결과:</b><br>
+        {% if user %}
+            ({{ user.id }}, '{{ user.username }}', '{{ user.password }}')
+        {% else %}
+            <span style="font-weight:bold;">일치하는 데이터가 없습니다.</span>
+        {% endif %}
+    </div>
+    <div class="nav">
+        <a href="{% url 'login' %}">다시 입력</a> |
+        <a href="{% url 'user_list' %}">목록</a>
+    </div>
+</body>
+</html>

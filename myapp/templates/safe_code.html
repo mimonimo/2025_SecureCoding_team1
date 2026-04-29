@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>코드삽입 안전 실습</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: white;
+            color: #336633;
+            padding: 30px;
+        }
+        h2 {
+            color: #4caf50;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            width: 300px;
+            padding: 10px 14px;
+            font-size: 1.1em;
+            border: 2.8px solid #a3d18e;
+            border-radius: 8px;
+            transition: border-color 0.3s ease;
+            color: #336633;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #6aa84f;
+            box-shadow: 0 0 6px #a3d18e;
+        }
+        input[type="submit"] {
+            background-color: #a3d18e;
+            border: none;
+            color: white;
+            font-weight: 600;
+            font-size: 1.15em;
+            padding: 11px 26px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-left: 12px;
+        }
+        input[type="submit"]:hover {
+            background-color: #6aa84f;
+        }
+        .guide {
+            background-color: #eaf4e5;
+            border: 1.5px solid #b1d99b;
+            color: #4a7c3f;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-weight: 600;
+            max-width: 350px;
+        }
+        div b {
+            color: #3a6334;
+        }
+    </style>
+</head>
+<body>
+    <h2>코드삽입 안전코드</h2>
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="code" placeholder="값을 입력하세요" value="{{ code }}" autocomplete="off" autofocus>
+        <input type="submit" value="실행">
+    </form>
+    {% if result %}
+        <div><b>실행 결과:</b> {{ result }}</div>
+        <p></p>
+    {% endif %}
+    <div class="guide">허용 함수(add, sub, mul, div)만 동작합니다.</div>
+</body>
+</html>
